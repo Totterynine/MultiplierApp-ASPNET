@@ -1,0 +1,6 @@
+@MultiplierApp_HostAddress = http://localhost:5004
+
+GET {{MultiplierApp_HostAddress}}/api/Multiplier/
+Accept: application/json
+
+###

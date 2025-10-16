@@ -1,0 +1,51 @@
+﻿@page
+
+@using MultiplierApp
+@namespace MultiplierApp.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@model IndexModel
+@{
+	ViewData[ "Title" ] = "Multiplier App";
+}
+
+<head><link rel="stylesheet" href="~/app.css" type="text/css" /></head>
+
+<head>
+    <title>@ViewData["Title"]</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <p id="resultLabel"></p>
+
+        <input type="number" id="numInput" placeholder="Enter a number">
+
+        <button id="submitBtn" onclick="sendPostRequest()">Submit</button>
+    </div>
+
+    <script>
+        async function sendPostRequest() {
+            const val = document.getElementById('numInput').value;
+
+            try {
+                const response = await fetch('api/Multiplier', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: val
+                });
+
+                const result = await response.json();
+                console.log(result);
+
+                document.getElementById("resultLabel").innerText = result.output;
+            } catch(error) {
+                console.error(error.message);
+            }
+        }
+    </script>
+
+</body>
